@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<users>
+  <user>
+    <name>Ali Ahmed</name>
+    <email>ali@example.com</email>
+    <age>28</age>
+    <country>Egypt</country>
+  </user>
+  <user>
+    <name>Layla Noor</name>
+    <email>layla@example.com</email>
+    <age>25</age>
+    <country>Saudi Arabia</country>
+  </user>
+  <user>
+    <name>Omar Hassan</name>
+    <email>omar@example.com</email>
+    <age>32</age>
+    <country>UAE</country>
+  </user>
+  <user>
+    <name>Fatima Zain</name>
+    <email>fatima@domain.com</email>
+    <age>23</age>
+    <country>Kuwait</country>
+  </user>
+  <user>
+    <name>Mohammed Salah</name>
+    <email>msalah@domain.com</email>
+    <age>30</age>
+    <country>Qatar</country>
+  </user>
+  <user>
+    <name>Hana Khalid</name>
+    <email>hana@domain.com</email>
+    <age>27</age>
+    <country>Jordan</country>
+  </user>
+  <user>
+    <name>Youssef Nabil</name>
+    <email>youssef@domain.com</email>
+    <age>34</age>
+    <country>Morocco</country>
+  </user>
+  <user>
+    <name>Reem Ali</name>
+    <email>reem@domain.com</email>
+    <age>22</age>
+    <country>Tunisia</country>
+  </user>
+  <user>
+    <name>Samir Badr</name>
+    <email>samir@domain.com</email>
+    <age>29</age>
+    <country>Lebanon</country>
+  </user>
+  <user>
+    <name>Noor Said</name>
+    <email>noor@domain.com</email>
+    <age>24</age>
+    <country>Oman</country>
+  </user>
+  <user>
+    <name>Ahmed Zaki</name>
+    <email>azaki@domain.com</email>
+    <age>31</age>
+    <country>Sudan</country>
+  </user>
+  <user>
+    <name>Mona Farid</name>
+    <email>mona@domain.com</email>
+    <age>26</age>
+    <country>Algeria</country>
+  </user>
+</users>

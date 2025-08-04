@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Notek Store - Slow Spinner</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ece9e6, #ffffff);
+    margin: 0;
+    padding: 20px 15px 50px;
+    color: #333;
+  }
+  .navbar {
+    background: linear-gradient(90deg, #4e54c8, #8f94fb);
+    box-shadow: 0 4px 15px rgba(78, 84, 200, 0.4);
+  }
+  .navbar-brand {
+    font-weight: 900;
+    font-size: 1.7rem;
+    letter-spacing: 2px;
+    color: #fff !important;
+    text-shadow: 0 0 6px rgba(255 255 255 / 0.6);
+  }
+  .nav-link {
+    color: rgba(255,255,255,0.9) !important;
+    font-weight: 600;
+    transition: color 0.3s ease;
+  }
+  .nav-link:hover {
+    color: #ffd700 !important;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 2.8rem;
+    margin: 40px 0 30px;
+    color: #4e54c8;
+    text-shadow: 0 1px 5px rgba(78, 84, 200, 0.4);
+  }
+
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    perspective: 1500px; 
+  }
+
+  .card {
+    width: 250px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow:
+      0 12px 20px rgba(78, 84, 200, 0.15),
+      0 4px 6px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(40px) scale(0.8);
+    animation: cardFadeScaleUp 0.8s forwards cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    transition: box-shadow 0.4s ease, transform 0.3s ease;
+    will-change: transform;
+  }
+  .card:nth-child(1)  { animation-delay: 0.05s; }
+  .card:nth-child(2)  { animation-delay: 0.15s; }
+  .card:nth-child(3)  { animation-delay: 0.25s; }
+  .card:nth-child(4)  { animation-delay: 0.35s; }
+  .card:nth-child(5)  { animation-delay: 0.45s; }
+  .card:nth-child(6)  { animation-delay: 0.55s; }
+  .card:nth-child(7)  { animation-delay: 0.65s; }
+  .card:nth-child(8)  { animation-delay: 0.75s; }
+  .card:nth-child(9)  { animation-delay: 0.85s; }
+  .card:nth-child(10) { animation-delay: 0.95s; }
+  .card:nth-child(11) { animation-delay: 1.05s; }
+  .card:nth-child(12) { animation-delay: 1.15s; }
+  .card:nth-child(13) { animation-delay: 1.25s; }
+  .card:nth-child(14) { animation-delay: 1.35s; }
+  .card:nth-child(15) { animation-delay: 1.45s; }
+
+  @keyframes cardFadeScaleUp {
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    border-bottom: 1px solid #ddd;
+  }
+  .card:hover img {
+    transform: scale(1.1) rotate(2deg);
+  }
+
+  .card-body {
+    padding: 15px 20px;
+  }
+  .card-body h3 {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+    color: #4e54c8;
+    user-select: none;
+  }
+  .card-body p {
+    font-size: 0.9rem;
+    color: #555;
+    min-height: 45px;
+    user-select: none;
+  }
+  .price {
+    margin-top: 12px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #099c09;
+    user-select: none;
+  }
+
+  .card:hover {
+    box-shadow:
+      0 20px 30px rgba(78, 84, 200, 0.3),
+      0 10px 20px rgba(0,0,0,0.1);
+    transform-style: preserve-3d;
+    transform: translateY(-10px) scale(1.05) rotateX(7deg) rotateY(7deg);
+  }
+  .card:focus-visible {
+    outline: 2px solid #4e54c8;
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 576px) {
+    .card {
+      width: 100%;
+      transform-origin: center !important;
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.03) rotateX(0deg) rotateY(0deg);
+      box-shadow: 0 12px 20px rgba(78, 84, 200, 0.15);
+    }
+  }
+
+  @keyframes spin-slow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  #loadingSpinner.spinner-border {
+    animation-name: spin-slow !important;
+    animation-duration: 6s !important;
+    animation-timing-function: linear !important;
+    animation-iteration-count: infinite !important;
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">Notek</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+      aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">Login</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<h1>🛍️ Our Products</h1>
+
+<div id="loadingSpinner" class="spinner-border text-primary" role="status" aria-hidden="true" style="display:flex; justify-content:center; margin:40px auto;"></div>
+
+<div id="products" class="grid"></div>
+
+<div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="productModalLabel">Product Name</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body d-flex flex-column flex-md-row gap-4">
+        <img id="modalImage" src="" alt="" class="img-fluid rounded" style="max-width: 300px; object-fit: cover;">
+        <div>
+          <p id="modalDescription"></p>
+          <h4 class="text-danger fw-bold" id="modalPrice"></h4>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary">Add to Cart</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="loginModalLabel">Login</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form id="loginForm">
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="emailInput" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="emailInput" placeholder="name@example.com" required />
+          </div>
+          <div class="mb-3">
+            <label for="passwordInput" class="form-label">Password</label>
+            <input type="password" class="form-control" id="passwordInput" required />
+          </div>
+          <div id="loginError" class="text-danger d-none">Invalid email or password.</div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary w-100">Log In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer class="bg-dark text-light pt-5 pb-4">
+  <div class="container text-center text-md-start">
+    <div class="row text-center text-md-start">
+      <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 fw-bold text-warning">Noket</h5>
+        <p>Your go-to online store for high-quality products and fast delivery.</p>
+      </div>
+
+      <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 fw-bold text-warning">Links</h5>
+        <p><a href="#" class="text-light text-decoration-none">Home</a></p>
+        <p><a href="#" class="text-light text-decoration-none">Products</a></p>
+        <p><a href="#" class="text-light text-decoration-none">About Us</a></p>
+        <p><a href="#" class="text-light text-decoration-none">Contact</a></p>
+      </div>
+
+      <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 fw-bold text-warning">Contact</h5>
+        <p><i class="bi bi-house-door-fill me-2"></i> Riyadh, Saudi Arabia</p>
+        <p><i class="bi bi-envelope-fill me-2"></i> info@noket.com</p>
+        <p><i class="bi bi-phone-fill me-2"></i> +966 555 555 555</p>
+      </div>
+
+      <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 fw-bold text-warning">Follow Us</h5>
+        <a href="#" class="text-light me-3"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="text-light me-3"><i class="bi bi-twitter"></i></a>
+        <a href="#" class="text-light me-3"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="text-light"><i class="bi bi-youtube"></i></a>
+      </div>
+    </div>
+
+    <hr class="my-3">
+    <div class="text-center">
+      <p class="mb-0">&copy; 2025 <span class="text-warning">Noket</span>. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<button
+  id="backToTopBtn"
+  onclick="scrollToTop()"
+  aria-label="Back to Top"
+  title="Back to Top"
+  class="btn btn-warning rounded-circle position-fixed bottom-0 end-0 m-4 shadow"
+  style="width: 50px; height: 50px; opacity: 0; pointer-events: none; z-index: 9999; transition: opacity 0.4s ease, transform 0.4s ease;"
+>
+  <i class="bi bi-arrow-up-short fs-4 text-dark"></i>
+</button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const spinner = document.getElementById('loadingSpinner');
+const container = document.getElementById('products');
+
+fetch('products.xml')
+  .then(res => res.text())
+  .then(xmlText => {
+    spinner.style.display = 'none';
+    const parser = new DOMParser();
+    const xml = parser.parseFromString(xmlText, 'application/xml');
+    const products = xml.getElementsByTagName('product');
+
+    for (let product of products) {
+      const name = product.getElementsByTagName('name')[0].textContent;
+      const price = product.getElementsByTagName('price')[0].textContent;
+      const image = product.getElementsByTagName('image')[0].textContent;
+      const desc = product.getElementsByTagName('description')[0].textContent;
+
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.tabIndex = 0;
+      card.innerHTML = `
+        <img src="${image}" alt="${name}">
+        <div class="card-body">
+          <h3>${name}</h3>
+          <p>${desc}</p>
+          <div class="price">$${price}</div>
+        </div>
+      `;
+
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const midX = rect.width / 2;
+        const midY = rect.height / 2;
+        const rotateX = ((y - midY) / midY) * 8;
+        const rotateY = ((x - midX) / midX) * 8;
+        card.style.transform = `translateY(-10px) scale(1.05) rotateX(${ -rotateX }deg) rotateY(${ rotateY }deg)`;
+        card.style.boxShadow = `0 20px 30px rgba(78, 84, 200, 0.3),
+          ${rotateY * 2}px ${-rotateX * 2}px 20px rgba(0,0,0,0.15)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+        card.style.boxShadow = '';
+      });
+
+      card.addEventListener('click', () => {
+        document.getElementById('productModalLabel').textContent = name;
+        document.getElementById('modalImage').src = image;
+        document.getElementById('modalImage').alt = name;
+        document.getElementById('modalDescription').textContent = desc;
+        document.getElementById('modalPrice').textContent = '$' + price;
+        const productModal = new bootstrap.Modal(document.getElementById('productModal'));
+        productModal.show();
+      });
+
+      container.appendChild(card);
+    }
+  })
+  .catch(err => {
+    spinner.style.display = 'none';
+    container.innerHTML = '<p class="text-danger text-center">Failed to load products.</p>';
+    console.error('Error loading XML:', err);
+  });
+
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const email = document.getElementById('emailInput').value.trim();
+  const password = document.getElementById('passwordInput').value.trim();
+  const errorDiv = document.getElementById('loginError');
+
+  if(email === 'user@example.com' && password === '123456') {
+    errorDiv.classList.add('d-none');
+    const loginModalEl = document.getElementById('loginModal');
+    const loginModal = bootstrap.Modal.getInstance(loginModalEl);
+    loginModal.hide();
+    alert('Login successful! Welcome, ' + email);
+  } else {
+    errorDiv.classList.remove('d-none');
+  }
+});
+  const btn = document.getElementById("backToTopBtn");
+  let scrollTimeout;
+
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    console.log('Back to Top button clicked');
+  }
+
+  function showButton() {
+    btn.style.pointerEvents = "auto";
+    btn.style.opacity = "1";
+    btn.style.transform = "translateY(0)";
+  }
+
+  function hideButton() {
+    btn.style.opacity = "0";
+    btn.style.pointerEvents = "none";
+    btn.style.transform = "translateY(20px)";
+  }
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 300) {
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => {
+        showButton();
+      }, 300);
+    } else {
+      clearTimeout(scrollTimeout);
+      hideButton();
+    }
+  });
+
+  btn.addEventListener("focus", showButton);
+  btn.addEventListener("blur", () => {
+    if (window.scrollY <= 40) {
+      hideButton();
+    }
+  });
+
+  function updateBtnSize() {
+    if (window.innerWidth < 576) { 
+      btn.style.width = "40px";
+      btn.style.height = "40px";
+    } else {
+      btn.style.width = "50px";
+      btn.style.height = "50px";
+    }
+  }
+
+  window.addEventListener("resize", updateBtnSize);
+  updateBtnSize();
+
+  hideButton();
+</script>
+
+</body>
+</html>
